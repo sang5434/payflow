@@ -20,14 +20,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 3. 4가지 "깨뜨려보기" 실험 테스트 실행
+# 3. 4가지 "부숴보기" 실험 테스트 실행
 pytest -v -s
 
 # 4. API 서버 실행 (Swagger: http://localhost:8000/docs)
 uvicorn app.main:app --reload
 ```
 
-## Phase 1 핵심 불변식 (원장 대사)
+## Phase 1 핵심 (원장 대사)
 모든 잔액 변동은 수정·삭제가 불가능한 `ledger_entries`에 기록되며, 언제든 `/wallets/{user_id}/reconcile`로 아래 식의 오차가 `0`임을 검증합니다.
 
 - `SUM(ledger_entries.available_delta) == wallets.available_credits`
